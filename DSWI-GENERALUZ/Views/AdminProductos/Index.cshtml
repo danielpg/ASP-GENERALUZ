@@ -1,0 +1,65 @@
+@model IEnumerable<ProductoViewModel>
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<section class="container admin-page">
+    <div class="admin-heading">
+        <h1>Productos</h1>
+        <a class="btn btn-primary" href="/AdminProductos/Create">
+            Nuevo producto
+        </a>
+    </div>
+
+    <form method="get" action="/AdminProductos" class="search-form">
+        <input name="search" value="@ViewBag.Search" placeholder="Buscar productos" />
+        <button class="btn btn-primary">Buscar</button>
+    </form>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Potencia</th>
+                    <th class="product-actions-heading">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var producto in Model)
+                {
+                    <tr>
+                        <td>@producto.ID</td>
+                        <td>@producto.Titulo</td>
+                        <td>S/ @producto.Precio.ToString("N2")</td>
+                        <td>@producto.Stock</td>
+                        <td>@producto.Potencia kVA</td>
+                        <td class="product-actions-cell">
+                            <div class="product-actions">
+                            <a class="product-action-button product-edit-button"
+                               href="/AdminProductos/Edit/@producto.ID">
+                                <i class="fas fa-pen-to-square" aria-hidden="true"></i>
+                                <span>Editar</span>
+                            </a>
+                            <form method="post"
+                                  action="/AdminProductos/Delete/@producto.ID"
+                                  class="product-delete-form">
+                                @Html.AntiForgeryToken()
+                                <button class="product-action-button product-delete-button"
+                                        onclick="return confirm('¿Eliminar este producto?')">
+                                    <i class="fas fa-trash-can" aria-hidden="true"></i>
+                                    <span>Eliminar</span>
+                                </button>
+                            </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+

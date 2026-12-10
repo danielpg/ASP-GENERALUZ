@@ -1,0 +1,25 @@
+@model UsuarioViewModel
+@{
+    ViewData["Title"] = "Editar usuario";
+}
+
+<section class="container admin-page">
+    <h1>Editar usuario</h1>
+
+    <form method="post" class="admin-form">
+        @Html.AntiForgeryToken()
+        <input asp-for="ID" type="hidden" />
+
+        <label asp-for="Nombre">Nombre</label>
+        <input asp-for="Nombre" />
+
+        <label asp-for="Email">Correo</label>
+        <input asp-for="Email" />
+
+        <label asp-for="Password">Nueva contraseña (vacío para conservar)</label>
+        <input name="Password" value="" type="password" />
+
+        <button class="btn btn-primary">Guardar</button>
+    </form>
+</section>
+

@@ -1,0 +1,43 @@
+@model IEnumerable<UsuarioViewModel>
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<section class="container admin-page">
+    <div class="admin-heading">
+        <h1>Usuarios</h1>
+        <a class="btn btn-primary" href="/AdminUsuarios/Create">Nuevo usuario</a>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Creado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var usuario in Model)
+                {
+                    <tr>
+                        <td>@usuario.Nombre</td>
+                        <td>@usuario.Email</td>
+                        <td>@usuario.CreatedAt.ToString("d")</td>
+                        <td>
+                            <a href="/AdminUsuarios/Edit/@usuario.ID">Editar</a>
+                            <form class="inline-form" method="post"
+                                  action="/AdminUsuarios/Delete/@usuario.ID">
+                                @Html.AntiForgeryToken()
+                                <button class="link-danger">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+

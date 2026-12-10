@@ -1,0 +1,90 @@
+@model IEnumerable<ProductoViewModel>
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Venta de Grupos Electrógenos</h1>
+            <p>
+                Energía fiable y eficiente para tu empresa u obra.
+                Soluciones a medida las 24 horas.
+            </p>
+            <div class="hero-btns">
+                <a href="/productos" class="btn btn-primary">Ver catálogo de equipos</a>
+                <a href="/mensajes" class="btn btn-accent">Contacto</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="services">
+    <div class="container">
+        <h2 class="section-title">Servicios destacados</h2>
+        <div class="services-grid">
+            <article class="service-card">
+                <div class="service-icon"><i class="fas fa-plug-circle-bolt"></i></div>
+                <h3>Venta de generadores</h3>
+                <p>Varias capacidades, equipos confiables y modernos.</p>
+            </article>
+            <article class="service-card">
+                <div class="service-icon"><i class="fas fa-tools"></i></div>
+                <h3>Mantenimiento y soporte</h3>
+                <p>Asistencia técnica con equipo experto.</p>
+            </article>
+            <article class="service-card">
+                <div class="service-icon"><i class="fas fa-building"></i></div>
+                <h3>Soluciones temporales</h3>
+                <p>Eventos, industria y construcción.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="container featured-products">
+    <h2 class="section-title">Equipos destacados</h2>
+    <div class="catalog-grid">
+        @foreach (var producto in Model)
+        {
+            <article class="product-card">
+                <div class="product-image">
+                    <img src="@(producto.ImagenUrl ?? "/imagenes/hero-generator.png")"
+                         alt="@producto.Titulo" />
+                </div>
+                <div class="product-info">
+                    <h3>@producto.Titulo</h3>
+                    <p>
+                        @producto.Potencia kVA · S/ @producto.Precio.ToString("N2")
+                    </p>
+                </div>
+                <div class="product-action">
+                    <a class="btn-catalog" href="/producto/@producto.ID">Ver equipo</a>
+                </div>
+            </article>
+        }
+    </div>
+    <p class="featured-products-link">
+        <a href="/productos" class="btn btn-primary">Ver todos los productos</a>
+    </p>
+</section>
+
+<section class="why-us">
+    <div class="container">
+        <h2 class="section-title">Por qué elegir GENERALUZ</h2>
+        <div class="features-grid">
+            <article class="feature-item">
+                <h4>Equipos modernos</h4>
+                <p>Equipos confiables y flota moderna.</p>
+            </article>
+            <article class="feature-item">
+                <h4>Servicio y soporte</h4>
+                <p>Asesoría técnica para cada proyecto.</p>
+            </article>
+            <article class="feature-item">
+                <h4>Cobertura nacional</h4>
+                <p>Atención para proyectos en todo el país.</p>
+            </article>
+        </div>
+    </div>
+</section>

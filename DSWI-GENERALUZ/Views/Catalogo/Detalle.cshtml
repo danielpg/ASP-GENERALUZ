@@ -1,0 +1,92 @@
+@model ProductoViewModel
+@{
+    ViewData["Title"] = Model.Titulo;
+}
+
+<section class="product-detail-page">
+    <div class="container">
+        <nav class="breadcrumb-nav">
+            <a href="/productos">CATÁLOGO</a>
+            <span>› @Model.Titulo.ToUpperInvariant()</span>
+        </nav>
+
+        <div class="product-header">
+            <h1>@Model.Titulo</h1>
+        </div>
+
+        <div class="product-main-grid">
+            <div class="product-visuals">
+                <div class="main-image-container">
+                    <img src="@(Model.ImagenUrl ?? "/imagenes/hero-generator.png")"
+                         alt="@Model.Titulo" />
+                </div>
+
+                <div class="characteristics-section">
+                    <h2>Características</h2>
+                    <ul class="char-list">
+                        <li><i class="fas fa-bolt"></i> Potencia: @Model.Potencia kVA</li>
+                        <li>Disponibilidad: @(Model.Stock ?? 0) unidades</li>
+                    </ul>
+                    <div class="char-description">
+                        <p>@Model.Descripcion</p>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="product-sidebar">
+                <div class="purchase-card" id="purchase-container">
+                    <h3>Solicite este equipo</h3>
+                    <p>Complete sus datos para registrar una solicitud de compra.</p>
+
+                    <form id="purchase-form" action="/comprar" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="productoId" value="@Model.ID" />
+
+                        <div class="form-group-minimal">
+                            <input name="nombre" placeholder="Nombre completo"
+                                   required maxlength="100" />
+                        </div>
+                        <div class="form-group-minimal">
+                            <input type="email" name="email"
+                                   placeholder="Correo electrónico"
+                                   required maxlength="150" />
+                        </div>
+                        <div class="form-group-minimal">
+                            <input name="telefono" placeholder="Teléfono" maxlength="20" />
+                        </div>
+
+                        <button class="btn-submit-purchase" type="submit">
+                            Enviar solicitud · S/ @Model.Precio.ToString("N2")
+                        </button>
+                    </form>
+                </div>
+
+                <div id="success-message" class="success-card hidden">
+                    <h3>Solicitud enviada</h3>
+                    <p>Recibimos tus datos y nos pondremos en contacto pronto.</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.getElementById("purchase-form").addEventListener("submit", async event => {
+            event.preventDefault();
+
+            const response = await fetch("/comprar", {
+                method: "POST",
+                body: new FormData(event.target)
+            });
+
+            if (response.ok) {
+                document.getElementById("purchase-container").classList.add("hidden");
+                document.getElementById("success-message").classList.remove("hidden");
+                return;
+            }
+
+            alert("No se pudo registrar la solicitud. Intente de nuevo.");
+        });
+    </script>
+}

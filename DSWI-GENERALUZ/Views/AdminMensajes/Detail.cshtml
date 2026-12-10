@@ -1,0 +1,19 @@
+@model MensajeViewModel
+@{
+    ViewData["Title"] = "Detalle de mensaje";
+}
+
+<section class="container admin-page">
+    <h1>Mensaje de @Model.Nombre</h1>
+
+    <p>
+        <strong>Correo:</strong> @Model.Email
+        · <strong>Teléfono:</strong> @Model.Telefono
+    </p>
+    <p><strong>Fecha:</strong> @Model.CreatedAt.ToString("g")</p>
+
+    <article class="message-detail">@Model.Mensaje</article>
+
+    <a class="btn btn-primary" href="/AdminMensajes">Volver</a>
+</section>
+

@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Administración";
+}
+
+<section class="container admin-page">
+    <div class="admin-heading">
+        <h1>Panel de administración</h1>
+        <p>Bienvenido, @Context.Session.GetString("UsuarioNombre").</p>
+    </div>
+
+    <div class="admin-cards">
+        <a href="/AdminProductos">
+            <strong>@ViewBag.Productos</strong>
+            <span>Productos</span>
+        </a>
+        <a href="/AdminVentas">
+            <strong>@ViewBag.Ventas</strong>
+            <span>Ventas</span>
+        </a>
+        <a href="/AdminMensajes">
+            <strong>@ViewBag.Mensajes</strong>
+            <span>Mensajes</span>
+        </a>
+        <a href="/AdminDevolucion">
+            <strong>@ViewBag.Devoluciones</strong>
+            <span>Devoluciones</span>
+        </a>
+        <a href="/AdminUsuarios">
+            <strong>Usuarios</strong>
+            <span>Administrar accesos</span>
+        </a>
+        <a href="/LoginController?action=logout">
+            <strong>Salir</strong>
+            <span>Cerrar sesión</span>
+        </a>
+    </div>
+</section>
+

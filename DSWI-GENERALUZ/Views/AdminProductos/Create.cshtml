@@ -1,0 +1,35 @@
+@model ProductoViewModel
+@{
+    ViewData["Title"] = "Crear producto";
+}
+
+<section class="container admin-page">
+    <h1>Crear producto</h1>
+
+    <form method="post" class="admin-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly"></div>
+
+        <label asp-for="Titulo">Título</label>
+        <input asp-for="Titulo" />
+
+        <label asp-for="Descripcion">Descripción</label>
+        <textarea asp-for="Descripcion"></textarea>
+
+        <label asp-for="Precio">Precio</label>
+        <input asp-for="Precio" type="number" step="0.01" />
+
+        <label asp-for="Stock">Stock</label>
+        <input asp-for="Stock" type="number" />
+
+        <label asp-for="Potencia">Potencia</label>
+        <input asp-for="Potencia" type="number" />
+
+        <label asp-for="ImagenUrl">URL de imagen</label>
+        <input asp-for="ImagenUrl" />
+
+        <button class="btn btn-primary">Guardar</button>
+        <a href="/AdminProductos">Cancelar</a>
+    </form>
+</section>
+

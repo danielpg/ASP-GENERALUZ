@@ -1,0 +1,15 @@
+# Build output
+**/bin/
+**/obj/
+
+# Visual Studio and user-specific files
+.vs/
+*.user
+*.suo
+
+# Local environment settings
+**/appsettings.Development.json
+
+# OS files
+Thumbs.db
+.DS_Store

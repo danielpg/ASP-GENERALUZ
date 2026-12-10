@@ -1,0 +1,119 @@
+@{
+    var esAdmin = Context.Request.Path.StartsWithSegments("/Admin")
+        || Context.Request.Path.StartsWithSegments("/AdminProductos")
+        || Context.Request.Path.StartsWithSegments("/AdminVentas")
+        || Context.Request.Path.StartsWithSegments("/AdminMensajes")
+        || Context.Request.Path.StartsWithSegments("/AdminDevolucion")
+        || Context.Request.Path.StartsWithSegments("/AdminUsuarios");
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - GENERALUZ</title>
+    <link rel="stylesheet" href="~/css/generaluz.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/listado.css" asp-append-version="true" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="@(esAdmin ? "admin-layout" : "public-layout")">
+    <header class="@(esAdmin ? "admin-topbar" : "public-header")">
+        <div class="container header-container">
+            @if (esAdmin)
+            {
+                <a class="logo" href="/Admin">GENERA<span>LUZ</span></a>
+                <nav class="nav-links admin-top-nav">
+                    <a href="/LoginController?action=logout">Salir</a>
+                </nav>
+            }
+            else
+            {
+                <a class="logo" href="/">GENERA<span>LUZ</span></a>
+                <nav class="nav-links">
+                    <a href="/">Inicio</a>
+                    <a href="/productos">Productos</a>
+                    <a href="/nosotros">Nosotros</a>
+                    <a href="/mensajes">Contacto</a>
+                    @if (Context.Session.GetInt32("UsuarioId") is not null)
+                    {
+                        <a href="/Admin">Administración</a>
+                    }
+                    else
+                    {
+                        <a href="/login">Acceso admin</a>
+                    }
+                </nav>
+            }
+        </div>
+    </header>
+
+    @if (TempData["Exito"] is string mensajeExito)
+    {
+        <div class="container alert-success" style="padding: 12px; margin-top: 12px">
+            @mensajeExito
+        </div>
+    }
+
+    @if (TempData["Error"] is string mensajeError)
+    {
+        <div class="container alert-error" style="padding: 12px; margin-top: 12px">
+            @mensajeError
+        </div>
+    }
+
+    @if (esAdmin)
+    {
+        <div class="admin-shell">
+            <aside class="admin-sidebar">
+                <div class="admin-sidebar-heading">Administración</div>
+                <nav class="admin-sidebar-nav" aria-label="Menú de administración">
+                    <a class="@(ViewBag.AdminSection == "Inicio" ? "active" : null)"
+                       href="/Admin">
+                        <i class="fas fa-chart-line"></i><span>Inicio</span>
+                    </a>
+                    <a class="@(ViewBag.AdminSection == "Productos" ? "active" : null)"
+                       href="/AdminProductos">
+                        <i class="fas fa-box"></i><span>Productos</span>
+                    </a>
+                    <a class="@(ViewBag.AdminSection == "Ventas" ? "active" : null)"
+                       href="/AdminVentas">
+                        <i class="fas fa-receipt"></i><span>Ventas</span>
+                    </a>
+                    <a class="@(ViewBag.AdminSection == "Mensajes" ? "active" : null)"
+                       href="/AdminMensajes">
+                        <i class="fas fa-envelope"></i><span>Mensajes</span>
+                    </a>
+                    <a class="@(ViewBag.AdminSection == "Devoluciones" ? "active" : null)"
+                       href="/AdminDevolucion">
+                        <i class="fas fa-rotate-left"></i><span>Devoluciones</span>
+                    </a>
+                    <a class="@(ViewBag.AdminSection == "Usuarios" ? "active" : null)"
+                       href="/AdminUsuarios">
+                        <i class="fas fa-users"></i><span>Usuarios</span>
+                    </a>
+                </nav>
+            </aside>
+
+            <main class="admin-main-content">
+                @RenderBody()
+            </main>
+        </div>
+    }
+    else
+    {
+        <main>
+            @RenderBody()
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <strong>GENERALUZ</strong> · Soluciones de energía y grupos electrógenos
+            </div>
+        </footer>
+    }
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+

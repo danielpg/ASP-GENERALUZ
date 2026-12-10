@@ -1,0 +1,71 @@
+@model VentaViewModel
+@{
+    ViewData["Title"] = "Editar solicitud de venta";
+    var estados = (IEnumerable<EstadoVentaViewModel>)ViewBag.Estados;
+    var claseEstado = Model.EstadoVentaNombre.Trim().ToLowerInvariant() switch
+    {
+        "finalizado" => "status-finalizado",
+        "cancelado" => "status-cancelado",
+        "en evaluación" => "status-evaluacion",
+        "pendiente de pago" => "status-pendiente",
+        _ => "status-default"
+    };
+}
+
+<section class="container admin-page">
+    <div class="sales-detail-heading">
+        <div>
+            <a class="sales-back-link" href="/AdminVentas">
+                <i class="fas fa-arrow-left"></i> Volver a solicitudes
+            </a>
+            <h1>Solicitud de venta #@Model.ID</h1>
+        </div>
+        <span class="sales-status @claseEstado">
+            @Model.EstadoVentaNombre
+        </span>
+    </div>
+
+    <div class="sales-detail-grid">
+        <section class="sales-detail-card">
+            <h2>Datos de la solicitud</h2>
+            <dl>
+                <dt>Fecha</dt>
+                <dd>@Model.Fecha.ToString("f")</dd>
+                <dt>Producto</dt>
+                <dd>@Model.ProductoTitulo</dd>
+                <dt>Total</dt>
+                <dd>S/ @Model.PrecioTotal.ToString("N2")</dd>
+            </dl>
+        </section>
+
+        <section class="sales-detail-card">
+            <h2>Datos del cliente</h2>
+            <dl>
+                <dt>Nombre</dt>
+                <dd>@Model.ClienteNombre</dd>
+                <dt>Correo</dt>
+                <dd>@Model.ClienteEmail</dd>
+                <dt>Teléfono</dt>
+                <dd>@(Model.ClienteTelefono ?? "No indicado")</dd>
+            </dl>
+        </section>
+    </div>
+
+    <section class="sales-detail-card sales-status-editor">
+        <h2>Actualizar estado</h2>
+        <form method="post" action="/AdminVentas/Edit/@Model.ID">
+            @Html.AntiForgeryToken()
+            <label for="estadoVentaId">Estado de la solicitud</label>
+            <select id="estadoVentaId" name="estadoVentaId" required>
+                @foreach (var estado in estados)
+                {
+                    <option value="@estado.ID" selected="@(estado.ID == Model.EstadoVentaID)">
+                        @estado.Nombre
+                    </option>
+                }
+            </select>
+            <button class="btn btn-primary" type="submit">Guardar cambios</button>
+        </form>
+    </section>
+</section>
+

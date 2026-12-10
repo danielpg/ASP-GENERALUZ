@@ -1,0 +1,58 @@
+@model IEnumerable<DevolucionViewModel>
+@{
+    ViewData["Title"] = "Devoluciones";
+    var estados = new[] { "Solicitada", "Aprobada", "Rechazada", "Completada" };
+}
+
+<section class="container admin-page">
+    <div class="admin-heading">
+        <h1>Devoluciones</h1>
+        <a class="btn btn-primary" href="/AdminDevolucion/Create">
+            Registrar devolución
+        </a>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Venta</th>
+                    <th>Cliente</th>
+                    <th>Producto</th>
+                    <th>Motivo</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var devolucion in Model)
+                {
+                    <tr>
+                        <td>@devolucion.Fecha.ToString("d")</td>
+                        <td>#@devolucion.VentaID</td>
+                        <td>@devolucion.ClienteNombre</td>
+                        <td>@devolucion.ProductoTitulo</td>
+                        <td>@devolucion.Motivo</td>
+                        <td>
+                            <form method="post" action="/AdminDevolucion/Update"
+                                  class="inline-form">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@devolucion.ID" />
+                                <select name="estado">
+                                    @foreach (var estado in estados)
+                                    {
+                                        <option selected="@(devolucion.Estado == estado)">
+                                            @estado
+                                        </option>
+                                    }
+                                </select>
+                                <button class="btn-small">Guardar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+

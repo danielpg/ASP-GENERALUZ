@@ -1,0 +1,48 @@
+@model IEnumerable<ProductoViewModel>
+@{
+    ViewData["Title"] = "Catálogo de productos";
+}
+
+<main class="catalog-section">
+    <div class="container">
+        <div class="catalog-intro">
+            <h1>Catálogo de grupos electrógenos</h1>
+            <p>Descubra nuestra gama de equipos para sus necesidades de energía.</p>
+        </div>
+
+        <div class="catalog-grid">
+            @foreach (var producto in Model)
+            {
+                <article class="product-card">
+                    <div class="product-image">
+                        <img src="@(producto.ImagenUrl ?? "/imagenes/hero-generator.png")"
+                             alt="@producto.Titulo" />
+                    </div>
+
+                    <div class="product-info">
+                        <h3>@producto.Titulo</h3>
+                        <ul class="product-specs">
+                            <li><strong>Potencia:</strong> @producto.Potencia kVA</li>
+                            <li><strong>Stock:</strong> @(producto.Stock ?? 0)</li>
+                            <li>
+                                <strong>Precio: S/ @producto.Precio.ToString("N2")</strong>
+                            </li>
+                        </ul>
+                        <p class="product-description">@producto.Descripcion</p>
+                    </div>
+
+                    <div class="product-action">
+                        <a href="/producto/@producto.ID" class="btn-catalog">
+                            Ver y solicitar cotización
+                        </a>
+                    </div>
+                </article>
+            }
+
+            @if (!Model.Any())
+            {
+                <p>No hay productos disponibles.</p>
+            }
+        </div>
+    </div>
+</main>

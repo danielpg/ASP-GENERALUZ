@@ -1,0 +1,64 @@
+@model IEnumerable<MensajeViewModel>
+@{
+    ViewData["Title"] = "Mensajes";
+}
+
+<section class="container admin-page">
+    <h1>Mensajes de contacto</h1>
+
+    <form class="search-form" method="get" action="/AdminMensajes">
+        <input name="search" value="@ViewBag.Search" placeholder="Buscar por nombre o correo" />
+        <button class="btn btn-primary">Buscar</button>
+    </form>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Teléfono</th>
+                    <th>Mensaje</th>
+                    <th class="message-actions-heading">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var mensaje in Model)
+                {
+                    <tr>
+                        <td>@mensaje.CreatedAt.ToString("g")</td>
+                        <td>@mensaje.Nombre</td>
+                        <td>@mensaje.Email</td>
+                        <td>@mensaje.Telefono</td>
+                        <td>
+                            @(mensaje.Mensaje.Length > 70
+                                ? mensaje.Mensaje[..70] + "…"
+                                : mensaje.Mensaje)
+                        </td>
+                        <td class="message-actions-cell">
+                            <div class="message-actions">
+                            <a class="message-action-button message-view-button"
+                               href="/AdminMensajes/Detail/@mensaje.ID">
+                                <i class="fas fa-eye" aria-hidden="true"></i>
+                                <span>Ver</span>
+                            </a>
+                            <form method="post"
+                                  action="/AdminMensajes/Delete/@mensaje.ID"
+                                  class="message-delete-form">
+                                @Html.AntiForgeryToken()
+                                <button class="message-action-button message-delete-button"
+                                        onclick="return confirm('¿Eliminar este mensaje?')">
+                                    <i class="fas fa-trash-can" aria-hidden="true"></i>
+                                    <span>Eliminar</span>
+                                </button>
+                            </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+

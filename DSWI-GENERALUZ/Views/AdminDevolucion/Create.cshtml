@@ -1,0 +1,41 @@
+@model DevolucionViewModel
+@{
+    ViewData["Title"] = "Registrar devolución";
+    var ventas = (IEnumerable<VentaViewModel>)ViewBag.Ventas;
+}
+
+<section class="container admin-page">
+    <h1>Registrar devolución</h1>
+
+    <form method="post" class="admin-form">
+        @Html.AntiForgeryToken()
+
+        <label asp-for="VentaID">Venta</label>
+        <select asp-for="VentaID">
+            <option value="">Seleccione una venta</option>
+            @foreach (var venta in ventas)
+            {
+                <option value="@venta.ID">
+                    #@venta.ID · @venta.ClienteNombre · @venta.ProductoTitulo
+                </option>
+            }
+        </select>
+
+        <label asp-for="Motivo">Motivo</label>
+        <textarea asp-for="Motivo"></textarea>
+
+        <label asp-for="Monto">Monto</label>
+        <input asp-for="Monto" type="number" step="0.01" />
+
+        <label asp-for="Estado">Estado</label>
+        <select asp-for="Estado">
+            <option>Solicitada</option>
+            <option>Aprobada</option>
+            <option>Rechazada</option>
+            <option>Completada</option>
+        </select>
+
+        <button class="btn btn-primary">Guardar</button>
+    </form>
+</section>
+

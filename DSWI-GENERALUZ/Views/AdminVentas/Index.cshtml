@@ -1,0 +1,74 @@
+@model IEnumerable<VentaViewModel>
+@{
+    ViewData["Title"] = "Solicitudes de ventas";
+}
+
+<section class="container admin-page">
+    <div class="admin-heading">
+        <div>
+            <h1>Solicitudes de ventas</h1>
+            <p>Revisa las compras registradas y su estado actual.</p>
+        </div>
+    </div>
+
+    <div class="table-wrap">
+        <table class="sales-table">
+            <thead>
+                <tr>
+                    <th>Solicitud</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th>Producto</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var venta in Model)
+                {
+                    var claseEstado = venta.EstadoVentaNombre.Trim().ToLowerInvariant() switch
+                    {
+                        "finalizado" => "status-finalizado",
+                        "cancelado" => "status-cancelado",
+                        "en evaluación" => "status-evaluacion",
+                        "pendiente de pago" => "status-pendiente",
+                        _ => "status-default"
+                    };
+
+                    <tr>
+                        <td>#@venta.ID</td>
+                        <td>@venta.Fecha.ToString("g")</td>
+                        <td>
+                            <strong>@venta.ClienteNombre</strong><br />
+                            <small>@venta.ClienteEmail</small>
+                        </td>
+                        <td>@venta.ProductoTitulo</td>
+                        <td>S/ @venta.PrecioTotal.ToString("N2")</td>
+                        <td>
+                            <span class="sales-status @claseEstado">
+                                @venta.EstadoVentaNombre
+                            </span>
+                        </td>
+                        <td>
+                            <a class="sales-edit-link"
+                               href="/AdminVentas/Edit/@venta.ID">
+                                Editar
+                            </a>
+                        </td>
+                    </tr>
+                }
+
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="sales-empty">
+                            No hay solicitudes de venta registradas.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
