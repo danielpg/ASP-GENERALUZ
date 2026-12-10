@@ -7,8 +7,19 @@
 *.user
 *.suo
 
-# Local environment settings
+# Local and generated environment settings
 **/appsettings.Development.json
+**/appsettings.Production.json
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/crash.log
+terraform/crash.*.log
+terraform/terraform.tfvars
+terraform/*.auto.tfvars
+terraform/.terraform.tfstate.lock.info
 
 # OS files
 Thumbs.db

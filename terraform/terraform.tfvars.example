@@ -1,0 +1,34 @@
+# Copia este archivo como terraform.tfvars y ajusta los valores necesarios antes de ejecutar terraform apply.
+
+# Obligatorio si no defines la variable de entorno ARM_SUBSCRIPTION_ID:
+# subscription_id = "00000000-0000-0000-0000-000000000000"
+
+project_name = "generaluz"
+environment  = "prod"
+location     = "eastus2"
+
+# App Service Plan en Linux (.NET 10) - F1 (Free / gratuito para demo)
+app_service_sku_name = "F1"
+
+# Azure SQL Database - SKU mínimo (Basic 5 DTU, 2 GB, respaldo Local)
+sql_database_name        = "generaluz_db2"
+sql_sku_name             = "Basic"
+sql_max_size_gb          = 2
+sql_storage_account_type = "Local"
+sql_admin_login          = "generaluzadmin"
+
+# Opcional: si lo dejas comentado, Terraform genera automáticamente una contraseña segura de 24 caracteres.
+# sql_admin_password = "TuPasswordSegura!2026"
+
+# Firewall y automatización
+allow_azure_services            = true
+allow_deployer_ip               = true
+# deployer_ip_address           = "1.2.3.4" # Opcional: si se omite, se detecta tu IP pública automáticamente
+run_sql_scripts                 = true
+deploy_application              = true
+generate_production_appsettings = true
+
+tags = {
+  Project   = "DSWI-GENERALUZ"
+  ManagedBy = "Terraform"
+}
